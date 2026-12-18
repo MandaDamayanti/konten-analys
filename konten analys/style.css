@@ -1,3 +1,4 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
@@ -297,12 +298,14 @@ textarea {
 
 .video-container {
   margin-top: 10px;
+  width: 100%;
 }
 
-.video-container video {
+.video-container iframe {
   width: 100%;
-  max-height: 500px;
+  height: 500px;
   display: block;
+  border: none;
   border-radius: 10px;
   background: #000;
 }
@@ -565,6 +568,10 @@ td:last-child {
     width: 100%;
     margin: auto;
   }
+
+  .video-container iframe {
+    height: 400px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -617,5 +624,9 @@ td:last-child {
   .section-title .btn-primary {
     padding: 9px 11px;
     font-size: 10px;
+  }
+
+  .video-container iframe {
+    height: 240px;
   }
 }
