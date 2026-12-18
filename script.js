@@ -30,7 +30,6 @@ function formatAngka(angka) {
 
 function animasiAngka(elemen, angkaBaru) {
   const angkaLama = Number(elemen.textContent.replace(/\./g, "")) || 0;
-
   const durasi = 600;
   const mulai = performance.now();
 
@@ -131,6 +130,9 @@ function tentukanSentimen(teks) {
     "menarik",
     "hebat",
     "cantik",
+    "cinta",
+    "idaman",
+    "join",
     "terbaik",
     "luar biasa",
     "nyaman",
@@ -155,13 +157,8 @@ function tentukanSentimen(teks) {
   const adaPositif = positif.some((kata) => komentar.includes(kata));
   const adaNegatif = negatif.some((kata) => komentar.includes(kata));
 
-  if (adaPositif && !adaNegatif) {
-    return "Positif";
-  }
-
-  if (adaNegatif && !adaPositif) {
-    return "Negatif";
-  }
+  if (adaPositif && !adaNegatif) return "Positif";
+  if (adaNegatif && !adaPositif) return "Negatif";
 
   return "Netral";
 }
@@ -179,11 +176,7 @@ function tampilkanKomentar() {
   document.getElementById("jumlahKomentar").textContent =
     `${data.komentar.length} Komentar`;
 
-  if (data.komentar.length === 0) {
-    emptyState.style.display = "block";
-  } else {
-    emptyState.style.display = "none";
-  }
+  emptyState.style.display = data.komentar.length === 0 ? "block" : "none";
 
   data.komentar.forEach((komentar, index) => {
     const sentimen = tentukanSentimen(komentar.teks);
@@ -407,9 +400,7 @@ function buatGrafikSentimen() {
       datasets: [
         {
           data: [hasil.Positif, hasil.Netral, hasil.Negatif],
-
           backgroundColor: ["#5c9d79", "#e7b45d", "#c86d79"],
-
           borderWidth: 3,
           borderColor: "#ffffff",
           hoverOffset: 7,
@@ -456,7 +447,7 @@ function tampilkanJumlahSentimen(hasil) {
 }
 
 // =====================================
-// VIDEO
+// VIDEO GOOGLE DRIVE
 // =====================================
 
 const btnVideo = document.getElementById("btnVideo");
@@ -465,19 +456,18 @@ const videoPlaceholder = document.getElementById("videoPlaceholder");
 const videoContainer = document.getElementById("videoContainer");
 const previewVideo = document.getElementById("previewVideo");
 
+const linkVideo =
+  "https://drive.google.com/file/d/190fhG8BS8JK-a36K5NeINwrrMF-sC5Mh/preview";
+
 btnVideo.addEventListener("click", function () {
   videoPlaceholder.style.display = "none";
   videoContainer.style.display = "block";
 
-  previewVideo.play().catch(() => {
-    // Jika pemutaran otomatis terhalang,
-    // pengguna dapat menekan tombol Play pada video.
-  });
+  previewVideo.src = linkVideo;
 });
 
 btnTutupVideo.addEventListener("click", function () {
-  previewVideo.pause();
-  previewVideo.currentTime = 0;
+  previewVideo.src = "";
 
   videoContainer.style.display = "none";
   videoPlaceholder.style.display = "flex";
