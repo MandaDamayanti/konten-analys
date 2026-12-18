@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Analisis TikTok - KLP 4</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-left">
+          <div class="header-icon">KLP 4</div>
+          <div>
+            <h1>Analisis Konten TikTok</h1>
+            <p>Dashboard analisis performa konten</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- STATISTIK -->
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Statistik Konten</h2>
+            <p>Ringkasan performa konten TikTok</p>
+          </div>
+
+          <button class="btn-primary" id="btnEditStatistik">
+            <i class="fa-solid fa-pen"></i> Edit Statistik
+          </button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card views">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+            </div>
+            <p>Views</p>
+            <h2 id="views">0</h2>
+          </div>
+
+          <div class="stat-card likes">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+            </div>
+            <p>Likes</p>
+            <h2 id="likes">0</h2>
+          </div>
+
+          <div class="stat-card comments">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fa-solid fa-comment"></i></div>
+            </div>
+            <p>Comments</p>
+            <h2 id="comments">0</h2>
+          </div>
+
+          <div class="stat-card shares">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fa-solid fa-share"></i></div>
+            </div>
+            <p>Shares</p>
+            <h2 id="shares">0</h2>
+          </div>
+
+          <div class="stat-card favorites">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fa-solid fa-bookmark"></i></div>
+            </div>
+            <p>Favorites</p>
+            <h2 id="favorites">0</h2>
+          </div>
+        </div>
+
+        <!-- FORM EDIT STATISTIK -->
+        <div class="edit-panel" id="editStatistik" style="display: none">
+          <div class="panel-heading">
+            <h3>Edit Statistik</h3>
+            <button class="btn-close" id="btnTutupStatistik">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="formStatistik">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inputViews">Views</label>
+                <input type="number" id="inputViews" min="0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputLikes">Likes</label>
+                <input type="number" id="inputLikes" min="0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputComments">Comments</label>
+                <input type="number" id="inputComments" min="0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputShares">Shares</label>
+                <input type="number" id="inputShares" min="0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputFavorites">Favorites</label>
+                <input type="number" id="inputFavorites" min="0" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PREVIEW VIDEO -->
+      <section class="section video-section">
+        <div class="section-title">
+          <div>
+            <h2>Preview Video Konten</h2>
+            <p>Lihat video TikTok kita yang akan dianalisis</p>
+          </div>
+        </div>
+
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="video-placeholder-icon">
+            <i class="fa-solid fa-circle-play"></i>
+          </div>
+          <p>yuk lihat videonya</p>
+          <button class="btn-primary" id="btnVideo">
+            <i class="fa-solid fa-play"></i> Lihat Video
+          </button>
+        </div>
+
+        <div class="video-container" id="videoContainer" style="display: none">
+          <video id="previewVideo" controls playsinline>
+            <source src="video/konten.mp4" type="video/mp4" />
+            Browser kamu tidak mendukung pemutaran video.
+          </video>
+
+          <button class="btn-secondary" id="btnTutupVideo">
+            <i class="fa-solid fa-xmark"></i> Tutup Video
+          </button>
+        </div>
+      </section>
+
+      <!-- DIAGRAM -->
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Performa Konten</h2>
+            <p>Perbandingan interaksi pada konten</p>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="performanceChart"></canvas>
+        </div>
+      </section>
+
+      <!-- SENTIMEN -->
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Analisis Sentimen Komentar</h2>
+            <p>Pengelompokan komentar berdasarkan sentimen</p>
+          </div>
+        </div>
+
+        <div class="sentiment-layout">
+          <div class="sentiment-chart">
+            <canvas id="sentimentChart"></canvas>
+          </div>
+
+          <div class="sentiment-info">
+            <div class="sentiment-item">
+              <span class="sentiment-dot positive"></span>
+              <div>
+                <strong>Positif</strong>
+                <p>Komentar dengan tanggapan baik</p>
+              </div>
+              <strong id="jumlahPositif">0</strong>
+            </div>
+
+            <div class="sentiment-item">
+              <span class="sentiment-dot neutral"></span>
+              <div>
+                <strong>Netral</strong>
+                <p>Komentar berupa pertanyaan atau informasi</p>
+              </div>
+              <strong id="jumlahNetral">0</strong>
+            </div>
+
+            <div class="sentiment-item">
+              <span class="sentiment-dot negative"></span>
+              <div>
+                <strong>Negatif</strong>
+                <p>Komentar dengan tanggapan kurang baik</p>
+              </div>
+              <strong id="jumlahNegatif">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAFTAR KOMENTAR -->
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Data Komentar</h2>
+            <p>Daftar komentar dan hasil analisis sentimen</p>
+          </div>
+
+          <span class="comment-count" id="jumlahKomentar">0 Komentar</span>
+        </div>
+
+        <!-- FORM TAMBAH KOMENTAR -->
+        <form id="formKomentar" class="comment-form">
+          <div class="form-group">
+            <label for="inputKomentar">Tambahkan Komentar</label>
+            <textarea
+              id="inputKomentar"
+              placeholder="Masukkan komentar di sini..."
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-plus"></i> Tambah Komentar
+          </button>
+        </form>
+
+        <!-- TABEL KOMENTAR -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Komentar</th>
+                <th>Sentimen</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabelKomentar"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="emptyKomentar" style="display: none">
+          <i class="fa-regular fa-comment-dots"></i>
+          <p>Belum ada komentar.</p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>Dashboard Analisis Konten TikTok | KLP 4</p>
+      </footer>
+
+      <div class="footer-actions">
+        <button class="btn-reset" id="btnReset">
+          <i class="fa-solid fa-rotate-left"></i> Reset Data Awal
+        </button>
+      </div>
+    </div>
+
+    <!-- DATA AWAL -->
+    <script src="data.js"></script>
+
+    <!-- SCRIPT UTAMA -->
+    <script src="script.js"></script>
+  </body>
+</html>
