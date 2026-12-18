@@ -149,16 +149,19 @@
         </div>
 
         <div class="video-container" id="videoContainer" style="display: none">
-          <video id="previewVideo" controls playsinline>
-            <source src="video/konten.mp4" type="video/mp4" />
-            Browser kamu tidak mendukung pemutaran video.
-          </video>
+  <iframe
+    id="previewVideo"
+    src=""
+    allow="autoplay; fullscreen"
+    allowfullscreen
+    loading="lazy"
+    title="Video Konten TikTok"
+  ></iframe>
 
-          <button class="btn-secondary" id="btnTutupVideo">
-            <i class="fa-solid fa-xmark"></i> Tutup Video
-          </button>
-        </div>
-      </section>
+  <button class="btn-secondary" id="btnTutupVideo">
+    <i class="fa-solid fa-xmark"></i> Tutup Video
+  </button>
+</div>
 
       <!-- DIAGRAM -->
       <section class="section">
